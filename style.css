@@ -1,0 +1,260 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(135deg, #aacdbd, #bee1cf, #29c27b, #067a40, #095239);
+    color: #000000;
+    line-height: 1.5;
+    padding: 24px 16px;
+}
+
+header,
+main {
+    max-width: 1060px;
+    margin-inline: auto;
+}
+
+header {
+    background-color: #0d6949;
+    color: #ffffff;
+    padding: 22px 26px;
+    border-radius: 10px 10px 0 0;
+}
+
+header p {
+    color: #b7e2ce;
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+main {
+    background-color: #ffffff;
+    padding: 24px;
+    border: 1px solid #d5dcd8;
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.panel {
+    border: 1px solid #e1e7e4;
+    border-radius: 8px;
+    padding: 18px 20px;
+    background-color: #fcfdfd;
+}
+
+.panel > h2 {
+    font-size: 18px;
+    color: #0d6949;
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+    border-bottom: 2px solid #d9a726;
+}
+
+.grid-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.field label {
+    font-size: 13.5px;
+    font-weight: 600;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="search"] {
+    padding: 9px 11px;
+    border: 1.5px solid #c3cdc8;
+    border-radius: 6px;
+    font-size: 14px;
+    width: 100%;
+}
+
+input:focus {
+    outline: none;
+    border-color: #0d6949;
+}
+
+.aksi-form {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+}
+
+button {
+    background-color: #0d6949;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 9px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #095239;
+}
+
+button.sekunder {
+    background-color: #e9f1ed;
+    color: #0d6949;
+}
+
+button.sekunder:hover {
+    background-color: #d6e6de;
+}
+
+.pesan-error {
+    margin-top: 12px;
+    font-size: 13.5px;
+    color: #8a1c1c;
+    background-color: #fdecea;
+    border-left: 4px solid #c62828;
+    padding: 0 12px;
+    border-radius: 0 4px 4px 0;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: all 0.2s ease;
+}
+
+.pesan-error.aktif {
+    padding: 9px 12px;
+    max-height: 120px;
+    opacity: 1;
+}
+
+.grid-statistik {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+}
+
+.stat-kartu {
+    background-color: #e9f3ef;
+    border-left: 4px solid #0d6949;
+    border-radius: 0 6px 6px 0;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.stat-kartu span {
+    font-size: 12.5px;
+    color: #3d5248;
+}
+
+.stat-kartu strong {
+    font-size: 20px;
+    color: #0d6949;
+}
+
+.baris-kontrol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.baris-kontrol input[type="search"] {
+    flex: 1 1 240px;
+}
+
+.filter-huruf {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.filter-huruf button {
+    background-color: #e9f3ef;
+    color: #0d6949;
+    padding: 7px 12px;
+    font-size: 13px;
+}
+
+.filter-huruf button.aktif {
+    background-color: #0d6949;
+    color: #ffffff;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th,
+td {
+    border: 1px solid #dde4e0;
+    padding: 9px 10px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+th {
+    background-color: #0d6949;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f7faf8;
+}
+
+.badge {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.badge-lulus {
+    background-color: #e3f5ea;
+    color: #166534;
+}
+
+.badge-gagal {
+    background-color: #fde8e8;
+    color: #9b1c1c;
+}
+
+.btn-hapus {
+    background-color: #c8372d;
+    padding: 5px 11px;
+    font-size: 12.5px;
+}
+
+.btn-hapus:hover {
+    background-color: #a62b22;
+}
+
+.kosong {
+    text-align: center;
+    color: #5c6963;
+    padding: 18px;
+}

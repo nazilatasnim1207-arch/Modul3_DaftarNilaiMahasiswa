@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Nilai Mahasiswa</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Daftar Nilai Mahasiswa</h1>
+        <p>Praktikum Pemrograman Web — JavaScript Murni</p>
+    </header>
+
+    <main>
+        <section class="panel" aria-label="Formulir Input Mahasiswa">
+            <h2>Input Data Mahasiswa</h2>
+            <form id="formMahasiswa" novalidate>
+                <div class="grid-form">
+                    <div class="field">
+                        <label for="nama">Nama Mahasiswa</label>
+                        <input type="text" id="nama" placeholder="Contoh: Budi Santoso">
+                    </div>
+                    <div class="field">
+                        <label for="nim">NIM</label>
+                        <input type="text" id="nim" placeholder="Contoh: 240101001">
+                    </div>
+                    <div class="field">
+                        <label for="tugas">Nilai Tugas (0–100)</label>
+                        <input type="number" id="tugas" min="0" max="100" step="any" placeholder="0 - 100">
+                    </div>
+                    <div class="field">
+                        <label for="uts">Nilai UTS (0–100)</label>
+                        <input type="number" id="uts" min="0" max="100" step="any" placeholder="0 - 100">
+                    </div>
+                    <div class="field">
+                        <label for="uas">Nilai UAS (0–100)</label>
+                        <input type="number" id="uas" min="0" max="100" step="any" placeholder="0 - 100">
+                    </div>
+                </div>
+                <div class="aksi-form">
+                    <button type="submit" id="btnTambah">Tambah</button>
+                    <button type="button" id="btnResetForm" class="sekunder">Bersihkan</button>
+                </div>
+                <div id="pesanError" class="pesan-error" role="alert" aria-live="polite"></div>
+            </form>
+        </section>
+
+        <section class="panel" aria-label="Statistik Nilai">
+            <h2>Ringkasan Statistik</h2>
+            <div class="grid-statistik" id="statistik">
+                <div class="stat-kartu">
+                    <span>Jumlah Data</span>
+                    <strong id="statJumlah">0</strong>
+                </div>
+                <div class="stat-kartu">
+                    <span>Rata-rata Nilai Akhir</span>
+                    <strong id="statRata">0.00</strong>
+                </div>
+                <div class="stat-kartu">
+                    <span>Nilai Tertinggi</span>
+                    <strong id="statMax">0.00</strong>
+                </div>
+                <div class="stat-kartu">
+                    <span>Nilai Terendah</span>
+                    <strong id="statMin">0.00</strong>
+                </div>
+                <div class="stat-kartu">
+                    <span>Jumlah Lulus</span>
+                    <strong id="statLulus">0</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel" aria-label="Filter dan Pencarian">
+            <h2>Daftar Nilai</h2>
+            <div class="baris-kontrol">
+                <input type="search" id="cariNama" placeholder="Cari nama mahasiswa...">
+                <div class="filter-huruf" id="filterHuruf">
+                    <button type="button" data-huruf="Semua" class="aktif">Semua</button>
+                    <button type="button" data-huruf="A">A</button>
+                    <button type="button" data-huruf="B">B</button>
+                    <button type="button" data-huruf="C">C</button>
+                    <button type="button" data-huruf="D">D</button>
+                    <button type="button" data-huruf="E">E</button>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>NIM</th>
+                            <th>Nama</th>
+                            <th>Tugas</th>
+                            <th>UTS</th>
+                            <th>UAS</th>
+                            <th>Nilai Akhir</th>
+                            <th>Huruf</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyMahasiswa"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
